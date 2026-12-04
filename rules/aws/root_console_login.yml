@@ -1,0 +1,17 @@
+title: AWS root account console login
+id: 6f0b3c2a-6d6e-4b8a-9c4e-2b7d1f9a5e01
+status: experimental
+description: Detects a console login by the AWS root user. Root should almost never be used day to day.
+author: Ese Adjara
+date: 2026-12-01
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: ConsoleLogin
+    userIdentity.type: Root
+  condition: selection
+falsepositives:
+  - Break-glass use of the root account (should be rare and expected)
+level: high
