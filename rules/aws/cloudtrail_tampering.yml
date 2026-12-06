@@ -1,0 +1,33 @@
+# Alerts when someone tries to switch off or tamper with Cloudtrail.
+# tested against a real StopLogging event from my own trail.
+
+title: CloudTrail Tampering Detection
+id: dac71917-deeb-49e9-bf0d-a7a33856a234
+status: experimental # new rule which has not been tested in production yet
+decription: detects attempts to stop a CloudTrail trail or delete its logs, which may indicate tampering with the audit trail.
+references:
+  - https://attack.mitre.org/techniques/T1562/008/
+author: Ese-Uvie
+date: 04-12-2026
+
+# MITRE ATT&CK mapping
+tags:
+  - attack.defense-evasion
+  - attack.t1562.008
+
+  # which logs this rule runs against
+logsource:
+product: aws
+service: cloudtrail
+detection:
+  selection:
+  # any one of these events indicates an attempt to tamper with CloudTrail
+    eventSource: cloudtrail.amazonaws.com
+      - StopLogging # pauses logging for a trail
+      - DeleteTrail # deletes a trail
+      - UpdateTrail # could point logs at an attacker-controlled S3 bucket
+      - putEventSelectors # could filter out certain events from being logged
+  condition: selection
+  falsepositives:
+    - Legitimate administrative actions
+    level: high # losing audit trail is a serious security concern
