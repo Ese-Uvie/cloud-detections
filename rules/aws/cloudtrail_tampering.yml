@@ -8,26 +8,30 @@ decription: detects attempts to stop a CloudTrail trail or delete its logs, whic
 references:
   - https://attack.mitre.org/techniques/T1562/008/
 author: Ese-Uvie
-date: 04-12-2026
+date: 2026-12-04
+modified: 2026-12-14
 
 # MITRE ATT&CK mapping
 tags:
   - attack.defense-evasion
   - attack.t1562.008
 
-  # which logs this rule runs against
+# which logs this rule runs against
 logsource:
-product: aws
-service: cloudtrail
+  product: aws
+  service: cloudtrail
+
 detection:
   selection:
-  # any one of these events indicates an attempt to tamper with CloudTrail
+    # any one of these events indicates an attempt to tamper with CloudTrail
     eventSource: cloudtrail.amazonaws.com
-      - StopLogging # pauses logging for a trail
-      - DeleteTrail # deletes a trail
-      - UpdateTrail # could point logs at an attacker-controlled S3 bucket
-      - putEventSelectors # could filter out certain events from being logged
+    eventName:
+      - StopLogging        # pauses logging for a trail
+      - DeleteTrail        # deletes a trail
+      - UpdateTrail        # could point logs at an attacker-controlled S3 bucket
+      - PutEventSelectors  # could filter out certain events from being logged
   condition: selection
-  falsepositives:
-    - Legitimate administrative actions
-    level: high # losing audit trail is a serious security concern
+
+falsepositives:
+  - Legitimate administrative actions
+level: high # losing audit trail is a serious security concern
