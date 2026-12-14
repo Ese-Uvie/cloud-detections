@@ -4,7 +4,7 @@
 title: CloudTrail Tampering Detection
 id: dac71917-deeb-49e9-bf0d-a7a33856a234
 status: experimental # new rule which has not been tested in production yet
-decription: detects attempts to stop a CloudTrail trail or delete its logs, which may indicate tampering with the audit trail.
+description: detects attempts to stop a CloudTrail trail or delete its logs, which may indicate tampering with the audit trail.
 references:
   - https://attack.mitre.org/techniques/T1562/008/
 author: Ese-Uvie
